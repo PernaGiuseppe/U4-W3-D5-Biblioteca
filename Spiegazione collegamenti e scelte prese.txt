@@ -1,0 +1,12 @@
+Ecco le scelte che ho fatto e il motivo:
+
+Per quanto riguarda l'ereditarietà e le classi Astratte, ho creato la classe astratta "ElementoCatalogo" per riunire attributi comuni (ISBN, titolo, anno, pagine) ed usarli nelle classi singole, aggiungendo gli elementi "singolari" es l'enum o l'autore nelle classi "Libro" e "Rivista", ed ho usato la strategia TABLE_PER_CLASS per avere tabelle separate.
+
+Poi per le relazioni e "Foreign Keys", ho usato sia @OneToMany e @ManyToOne, per garantire coerenza dei dati e facilita la navigazione tra oggetti.
+Gli elementi in cui li ho usati sono:
+-Utente<->Prestito: Perché un utente può avere molti prestiti e ogni prestito appartiene a un solo utente.
+-ElementoCatalgo<->Prestito: Perché un elemento che sia Rivista o Libro, può essere prestato molte volte, ma il prestito è unico per utente.
+
+Per quanto riguarda le query, ho usato le TypedQuery, per eseguire tutte i comandi come se fossimo su pgAdmin, ovvero per selezionare/cercare (con eventuali filtri) gli elementi o cancellarli.
+
+Poi ho creato delle exceptions custom, per gestire gli errori nel caso in cui l'utente sbagli nell'inserire gli imput richiesti.
